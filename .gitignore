@@ -1,0 +1,13 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# 片子产物（不随仓库分发）
+*.mp4
+*.mov
+*.png
+*.jpg
+
+# 本地媒体
+assets/bgm.mp3

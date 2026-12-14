@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# OpenFilm CLI wrapper (Git Bash / sh): puts this skill's ffmpeg/ffprobe on the PATH, then runs the bundled openfilm.
+D="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$D/.." && pwd)"
+export PATH="$D:$PATH"
+
+# node 从 PATH 查找；需要指定时可 export OPENFILM_NODE=/abs/path/to/node
+if [ -n "$OPENFILM_NODE" ]; then
+  NODE="$OPENFILM_NODE"
+else
+  NODE="$(command -v node || true)"
+fi
+if [ -z "$NODE" ]; then
+  echo "openfilm: 未找到 node。请安装 Node.js 22+，或 export OPENFILM_NODE=/path/to/node" >&2
+  exit 1
+fi
+
+exec "$NODE" "$ROOT/.runtime/node_modules/openfilm/bin/openfilm.mjs" "$@"
